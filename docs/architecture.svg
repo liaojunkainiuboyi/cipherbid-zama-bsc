@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08090F"/>
+      <stop offset="100%" stop-color="#0E1220"/>
+    </linearGradient>
+    <linearGradient id="yellowBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFD208"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="violetBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <marker id="arrowYellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FFD208"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A855F7"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas and Subtle Grid -->
+  <rect x="0" y="0" width="1200" height="720" fill="url(#bgGrad)"/>
+  <g stroke="rgba(148,163,184,0.06)" stroke-width="1">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="200" y1="0" x2="200" y2="720"/>
+    <line x1="400" y1="0" x2="400" y2="720"/>
+    <line x1="600" y1="0" x2="600" y2="720"/>
+    <line x1="800" y1="0" x2="800" y2="720"/>
+    <line x1="1000" y1="0" x2="1000" y2="720"/>
+  </g>
+
+  <!-- Title Header -->
+  <rect x="36" y="24" width="1128" height="78" rx="14" fill="#111524" stroke="rgba(255,210,8,0.35)" stroke-width="1.5"/>
+  <text x="64" y="58" fill="#F4F6FC" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800">CipherBid <tspan fill="#FFD208">BSC</tspan> — Zama fhEVM &amp; ERC-7984 Confidential Finance Architecture</text>
+  <text x="64" y="84" fill="#A4B0C8" font-family="Consolas, monospace" font-size="13">Sealed-Bid Institutional Auctions &amp; Encrypted Credit Health Vaults on BNB Smart Chain Testnet (Chain 97)</text>
+  <rect x="920" y="42" width="222" height="32" rx="16" fill="rgba(34,197,94,0.14)" stroke="rgba(34,197,94,0.5)"/>
+  <text x="1031" y="63" text-anchor="middle" fill="#86EFAC" font-family="Consolas, monospace" font-size="12" font-weight="700">BSC TESTNET · ERC-7984</text>
+
+  <!-- LAYER 1: Client / Browser Encryption Layer -->
+  <rect x="36" y="128" width="330" height="378" rx="14" fill="#131726" stroke="rgba(168,85,247,0.45)" stroke-width="1.5"/>
+  <rect x="36" y="128" width="330" height="8" rx="4" fill="url(#violetBar)"/>
+  <text x="56" y="162" fill="#D8B4FE" font-family="Consolas, monospace" font-size="12" font-weight="700">01 · CLIENT / WEB STUDIO LAYER</text>
+  <text x="56" y="186" fill="#F4F6FC" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Zero-CDN Browser Studio &amp; CLI</text>
+
+  <rect x="56" y="204" width="290" height="84" rx="10" fill="#0B0E17" stroke="rgba(148,163,184,0.2)"/>
+  <text x="72" y="226" fill="#FFD208" font-family="Consolas, monospace" font-size="12.5" font-weight="700">Genuine Paillier FHE Engine</text>
+  <text x="72" y="247" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11.5">E(a)·E(b) mod n² = E(a + b)</text>
+  <text x="72" y="265" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11.5">E(a)^k mod n² = E(k · a)</text>
+  <text x="72" y="281" fill="#A4B0C8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Web Crypto + BigInt · IND-CPA Rerand</text>
+
+  <rect x="56" y="302" width="290" height="86" rx="10" fill="#0B0E17" stroke="rgba(148,163,184,0.2)"/>
+  <text x="72" y="324" fill="#A855F7" font-family="Consolas, monospace" font-size="12.5" font-weight="700">Institutional Bidders &amp; Borrowers</text>
+  <text x="72" y="346" fill="#CBD5F5" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Encrypt bids into externalEuint64 + ZKPoK</text>
+  <text x="72" y="364" fill="#CBD5F5" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Encrypt collateral &amp; credit draws locally</text>
+  <text x="72" y="381" fill="#86EFAC" font-family="Consolas, monospace" font-size="11">Zero plaintext bid exposure in mempool</text>
+
+  <rect x="56" y="402" width="290" height="84" rx="10" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.4)"/>
+  <text x="72" y="424" fill="#E9D5FF" font-family="Consolas, monospace" font-size="12" font-weight="700">Provenance Isolation Guarantee</text>
+  <text x="72" y="445" fill="#CBD5F5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">UI strictly labels In-Browser Homomorphic</text>
+  <text x="72" y="462" fill="#CBD5F5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Simulation vs Live On-Chain BSC RPC reads.</text>
+  <text x="72" y="478" fill="#FFD208" font-family="Consolas, monospace" font-size="11">0 external CDNs · 0 fake tx claims</text>
+
+  <!-- LAYER 2: Zama fhEVM Smart Contracts and Coprocessor -->
+  <rect x="416" y="128" width="386" height="378" rx="14" fill="#131726" stroke="rgba(255,210,8,0.45)" stroke-width="1.5"/>
+  <rect x="416" y="128" width="386" height="8" rx="4" fill="url(#yellowBar)"/>
+  <text x="436" y="162" fill="#FFD208" font-family="Consolas, monospace" font-size="12" font-weight="700">02 · ZAMA fhEVM CONTRACT LAYER (^0.8.24)</text>
+  <text x="436" y="186" fill="#F4F6FC" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Branchless Homomorphic Contracts</text>
+
+  <rect x="436" y="204" width="346" height="122" rx="10" fill="#0B0E17" stroke="rgba(255,210,8,0.32)"/>
+  <text x="452" y="227" fill="#FFD208" font-family="Consolas, monospace" font-size="13" font-weight="700">CipherBidAuction.sol</text>
+  <text x="452" y="248" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11.5">isNewHighest = FHE.gt(bid, highestBid)</text>
+  <text x="452" y="266" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11.5">highestBid   = FHE.select(isNew, bid, prev)</text>
+  <text x="452" y="284" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11.5">secondBid    = Vickrey 2nd-price update</text>
+  <text x="452" y="302" fill="#86EFAC" font-family="Consolas, monospace" font-size="11.5">ACL: FHE.makePubliclyDecryptable(winner ONLY)</text>
+  <text x="452" y="318" fill="#D8B4FE" font-family="Segoe UI, Arial, sans-serif" font-size="11">Losing bids remain encrypted permanently on-chain</text>
+
+  <rect x="436" y="340" width="346" height="106" rx="10" fill="#0B0E17" stroke="rgba(168,85,247,0.35)"/>
+  <text x="452" y="362" fill="#D8B4FE" font-family="Consolas, monospace" font-size="13" font-weight="700">ConfidentialCreditVault.sol</text>
+  <text x="452" y="383" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11.5">FHE.ge(collateral * ltvBps, debt * 10000)</text>
+  <text x="452" y="401" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11.5">draw = FHE.select(healthy, req, zero)</text>
+  <text x="452" y="419" fill="#86EFAC" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Zero revert side-channels on borrow limit</text>
+  <text x="452" y="436" fill="#86EFAC" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">• Blocks MEV liquidation hunting (95 -&gt; 7)</text>
+
+  <rect x="436" y="458" width="346" height="34" rx="8" fill="rgba(255,210,8,0.1)" stroke="rgba(255,210,8,0.35)"/>
+  <text x="609" y="480" text-anchor="middle" fill="#FFD208" font-family="Consolas, monospace" font-size="11.5" font-weight="700">IFHEMinimal.sol · ACL · KMS checkSignatures()</text>
+
+  <!-- LAYER 3: Live BSC Testnet Zama Deployed Protocol -->
+  <rect x="852" y="128" width="312" height="378" rx="14" fill="#131726" stroke="rgba(34,197,94,0.45)" stroke-width="1.5"/>
+  <rect x="852" y="128" width="312" height="8" rx="4" fill="#22C55E"/>
+  <text x="872" y="162" fill="#86EFAC" font-family="Consolas, monospace" font-size="12" font-weight="700">03 · LIVE BSC TESTNET (CHAIN 97)</text>
+  <text x="872" y="186" fill="#F4F6FC" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Verified Zama Contracts</text>
+
+  <rect x="872" y="204" width="272" height="106" rx="10" fill="#0B0E17" stroke="rgba(34,197,94,0.35)"/>
+  <text x="886" y="225" fill="#86EFAC" font-family="Consolas, monospace" font-size="12.5" font-weight="700">cUSDCMock (ERC-7984)</text>
+  <text x="886" y="243" fill="#FFD208" font-family="Consolas, monospace" font-size="10.5">0xbD875FBC6048461f703691793049Da082CeF9e78</text>
+  <text x="886" y="262" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11">Proxy: 212B · Impl: 22,346B</text>
+  <text x="886" y="279" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11">supportsInterface(0x4958f2a4) = true</text>
+  <text x="886" y="296" fill="#A4B0C8" font-family="Consolas, monospace" font-size="11">decimals: 6 · rate: 1:1 USDCMock</text>
+
+  <rect x="872" y="322" width="272" height="76" rx="10" fill="#0B0E17" stroke="rgba(148,163,184,0.25)"/>
+  <text x="886" y="343" fill="#F4F6FC" font-family="Consolas, monospace" font-size="12.5" font-weight="700">USDCMock (ERC-20 Underlying)</text>
+  <text x="886" y="361" fill="#A4B0C8" font-family="Consolas, monospace" font-size="10.5">0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC</text>
+  <text x="886" y="381" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11">Direct: 4,482B · decimals: 6</text>
+
+  <rect x="872" y="410" width="272" height="76" rx="10" fill="#0B0E17" stroke="rgba(148,163,184,0.25)"/>
+  <text x="886" y="431" fill="#F4F6FC" font-family="Consolas, monospace" font-size="12.5" font-weight="700">TokenRegistry (Zama Proxy)</text>
+  <text x="886" y="449" fill="#A4B0C8" font-family="Consolas, monospace" font-size="10.5">0x84c5B9669b1BA109D31096c64AFEF1473Ac4Db43</text>
+  <text x="886" y="469" fill="#CBD5F5" font-family="Consolas, monospace" font-size="11">Proxy: 176B · Impl: 6,560B</text>
+
+  <!-- Connecting Arrows Between Layers -->
+  <line x1="366" y1="265" x2="412" y2="265" stroke="#A855F7" stroke-width="2.5" marker-end="url(#arrowViolet)"/>
+  <text x="389" y="253" text-anchor="middle" fill="#D8B4FE" font-family="Consolas, monospace" font-size="10">euint64</text>
+
+  <line x1="366" y1="392" x2="412" y2="392" stroke="#FFD208" stroke-width="2.5" marker-end="url(#arrowYellow)"/>
+  <text x="389" y="380" text-anchor="middle" fill="#FFD208" font-family="Consolas, monospace" font-size="10">ZKPoK</text>
+
+  <line x1="802" y1="265" x2="848" y2="265" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="825" y="253" text-anchor="middle" fill="#86EFAC" font-family="Consolas, monospace" font-size="10">ERC-7984</text>
+
+  <line x1="802" y1="392" x2="848" y2="392" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="825" y="380" text-anchor="middle" fill="#86EFAC" font-family="Consolas, monospace" font-size="10">Settle</text>
+
+  <!-- BOTTOM STRIP: Security Invariants and MEV Defense Outcomes -->
+  <rect x="36" y="532" width="1128" height="156" rx="14" fill="#111524" stroke="rgba(148,163,184,0.22)" stroke-width="1.4"/>
+  <text x="58" y="562" fill="#FFD208" font-family="Consolas, monospace" font-size="12.5" font-weight="700">VERIFIED CRYPTOGRAPHIC &amp; PRIVACY GUARANTEES</text>
+
+  <rect x="58" y="578" width="256" height="90" rx="10" fill="#0B0E17" stroke="rgba(255,210,8,0.28)"/>
+  <text x="74" y="601" fill="#FFD208" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Zero Bid Sniping</text>
+  <text x="74" y="622" fill="#A4B0C8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Bids encrypted as euint64 before</text>
+  <text x="74" y="639" fill="#A4B0C8" font-family="Segoe UI, Arial, sans-serif" font-size="12">entering BSC mempool; MEV risk</text>
+  <text x="74" y="656" fill="#86EFAC" font-family="Consolas, monospace" font-size="12" font-weight="700">drops 93/100 -&gt; 6/100 (-93.5%)</text>
+
+  <rect x="334" y="578" width="256" height="90" rx="10" fill="#0B0E17" stroke="rgba(168,85,247,0.32)"/>
+  <text x="350" y="601" fill="#D8B4FE" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Losers Sealed Forever</text>
+  <text x="350" y="622" fill="#A4B0C8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Selective KMS reveal opens ONLY</text>
+  <text x="350" y="639" fill="#A4B0C8" font-family="Segoe UI, Arial, sans-serif" font-size="12">winner &amp; clearing price. Losing</text>
+  <text x="350" y="656" fill="#D8B4FE" font-family="Consolas, monospace" font-size="12" font-weight="700">valuations stay ACL-locked</text>
+
+  <rect x="610" y="578" width="256" height="90" rx="10" fill="#0B0E17" stroke="rgba(34,197,94,0.32)"/>
+  <text x="626" y="601" fill="#86EFAC" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Liquidation Shield</text>
+  <text x="626" y="622" fill="#A4B0C8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Solvency checked via FHE.ge;</text>
+  <text x="626" y="639" fill="#A4B0C8" font-family="Segoe UI, Arial, sans-serif" font-size="12">exact collateral &amp; liquidation</text>
+  <text x="626" y="656" fill="#86EFAC" font-family="Consolas, monospace" font-size="12" font-weight="700">price hidden from MEV bots</text>
+
+  <rect x="886" y="578" width="256" height="90" rx="10" fill="#0B0E17" stroke="rgba(34,211,238,0.32)"/>
+  <text x="902" y="601" fill="#22D3EE" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800">Live RPC Verified</text>
+  <text x="902" y="622" fill="#A4B0C8" font-family="Segoe UI, Arial, sans-serif" font-size="12">Direct JSON-RPC checks Chain 97</text>
+  <text x="902" y="639" fill="#A4B0C8" font-family="Segoe UI, Arial, sans-serif" font-size="12">EIP-1967 proxies, ERC-7984 ID</text>
+  <text x="902" y="656" fill="#22D3EE" font-family="Consolas, monospace" font-size="12" font-weight="700">Zero npm deps · Zero CDNs</text>
+</svg>

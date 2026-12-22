@@ -1,0 +1,32 @@
+{
+  "name": "cipherbid-bsc",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CipherBid BSC — Zama fhEVM + ERC-7984 Confidential Sealed-Bid Institutional Auctions & Encrypted Collateral Credit Vaults on BNB Smart Chain Testnet",
+  "main": "cli.mjs",
+  "scripts": {
+    "test": "node tests/test-cipherbid.mjs",
+    "cli": "node cli.mjs",
+    "verify-rpc": "node cli.mjs live-rpc",
+    "demo-auction": "node cli.mjs demo-auction",
+    "demo-credit": "node cli.mjs demo-credit",
+    "verify-homomorphic": "node cli.mjs verify-homomorphic"
+  },
+  "keywords": [
+    "zama",
+    "fhevm",
+    "fhe",
+    "erc-7984",
+    "bnb-chain",
+    "bsc-testnet",
+    "sealed-bid-auction",
+    "confidential-defi",
+    "paillier",
+    "mev-protection"
+  ],
+  "author": "junkai liao",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
