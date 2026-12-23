@@ -1,4 +1,4 @@
-/* CipherBid BSC — Interactive Web Studio Controller
+/* CipherBid BSC — Interactive Web Desk Controller
  * Zero external CDNs. Connects browser Paillier FHE engine + Live BSC Testnet Zama RPC Inspector.
  */
 (function () {
@@ -94,7 +94,7 @@
   function updateHeaderKeyPill() {
     const el = $('headerKeyPill');
     if (el) {
-      el.innerHTML = `<span>KEY: ${state.keyPair.modulusBits}-BIT PAILLIER (${state.keyPair.keygenMs} ms)</span>`;
+      el.textContent = `KEY: ${state.keyPair.modulusBits}-BIT PAILLIER (${state.keyPair.keygenMs} ms)`;
     }
   }
 
@@ -116,27 +116,42 @@
   }
 
   // =========================================================================
-  // TAB 1: SEALED-BID FHE AUCTION STUDIO
+  // TAB 1: SEALED-BID AUCTION DESK
   // =========================================================================
   function renderMevComparisonSvg(mev) {
-    const plainW = Math.round((mev.plaintextExposure / 100) * 300);
-    const fheW = Math.max(14, Math.round((mev.fheExposure / 100) * 300));
+    const trackX = 18;
+    const trackW = 412;
+    const plainW = Math.round((mev.plaintextExposure / 100) * trackW);
+    const fheW = Math.max(14, Math.round((mev.fheExposure / 100) * trackW));
     return `
-      <svg viewBox="0 0 460 154" width="100%" height="154" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MEV Front-Running Exposure Comparison">
-        <rect x="0" y="0" width="460" height="154" rx="10" fill="#090C14" stroke="rgba(148,163,184,0.14)"/>
-        <text x="16" y="26" fill="#A4B0C8" font-size="11" font-family="monospace" font-weight="700">MEMPOOL &amp; LOSER-BID LEAKAGE INDEX (LOWER IS SAFER)</text>
+      <svg viewBox="0 0 580 156" width="100%" style="height:auto;display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MEV Front-Running Exposure Comparison">
+        <rect x="0.5" y="0.5" width="579" height="155" rx="2" fill="#0C0F14" stroke="#222733"/>
+        <text x="18" y="24" fill="#6B7280" font-size="10.5" font-family="monospace" font-weight="600" letter-spacing="0.06em">MEMPOOL &amp; LOSER-BID LEAKAGE INDEX (0-100, LOWER IS SAFER)</text>
+
+        <!-- Reference gridlines -->
+        <line x1="${trackX + Math.round(trackW * 0.25)}" y1="36" x2="${trackX + Math.round(trackW * 0.25)}" y2="136" stroke="#181C26" stroke-width="1"/>
+        <line x1="${trackX + Math.round(trackW * 0.5)}" y1="36" x2="${trackX + Math.round(trackW * 0.5)}" y2="136" stroke="#181C26" stroke-width="1"/>
+        <line x1="${trackX + Math.round(trackW * 0.75)}" y1="36" x2="${trackX + Math.round(trackW * 0.75)}" y2="136" stroke="#181C26" stroke-width="1"/>
+        <line x1="${trackX + trackW}" y1="36" x2="${trackX + trackW}" y2="136" stroke="#181C26" stroke-width="1"/>
 
         <!-- Plaintext bar -->
-        <text x="16" y="56" fill="#FCA5A5" font-size="12" font-weight="700">Plaintext BSC Auction</text>
-        <rect x="16" y="64" width="300" height="22" rx="5" fill="#171C2D"/>
-        <rect x="16" y="64" width="${plainW}" height="22" rx="5" fill="#EF4444"/>
-        <text x="328" y="80" fill="#FCA5A5" font-size="13" font-family="monospace" font-weight="800">${mev.plaintextExposure}/100 HIGH</text>
+        <text x="18" y="52" fill="#D1D5DB" font-size="12" font-weight="600">Plaintext BSC Auction</text>
+        <rect x="${trackX}" y="60" width="${trackW}" height="18" rx="1" fill="#171B24" stroke="#222733"/>
+        <rect x="${trackX}" y="60" width="${plainW}" height="18" rx="1" fill="#DC2626"/>
+        <text x="${trackX + trackW + 14}" y="73" fill="#F87171" font-size="12.5" font-family="monospace" font-weight="600">${mev.plaintextExposure}/100 EXPOSED</text>
 
         <!-- CipherBid FHE bar -->
-        <text x="16" y="110" fill="#FFD208" font-size="12" font-weight="700">CipherBid Zama fhEVM</text>
-        <rect x="16" y="118" width="300" height="22" rx="5" fill="#171C2D"/>
-        <rect x="16" y="118" width="${fheW}" height="22" rx="5" fill="#22C55E"/>
-        <text x="328" y="134" fill="#86EFAC" font-size="13" font-family="monospace" font-weight="800">${mev.fheExposure}/100 SAFE</text>
+        <text x="18" y="106" fill="#E2B13C" font-size="12" font-weight="600">CipherBid Zama fhEVM</text>
+        <rect x="${trackX}" y="114" width="${trackW}" height="18" rx="1" fill="#171B24" stroke="#222733"/>
+        <rect x="${trackX}" y="114" width="${fheW}" height="18" rx="1" fill="#10B981"/>
+        <text x="${trackX + trackW + 14}" y="127" fill="#34D399" font-size="12.5" font-family="monospace" font-weight="600">${mev.fheExposure}/100 SEALED</text>
+
+        <!-- Axis labels -->
+        <text x="${trackX}" y="147" fill="#6B7280" font-size="10" font-family="monospace">0</text>
+        <text x="${trackX + Math.round(trackW * 0.25) - 6}" y="147" fill="#6B7280" font-size="10" font-family="monospace">25</text>
+        <text x="${trackX + Math.round(trackW * 0.5) - 6}" y="147" fill="#6B7280" font-size="10" font-family="monospace">50</text>
+        <text x="${trackX + Math.round(trackW * 0.75) - 6}" y="147" fill="#6B7280" font-size="10" font-family="monospace">75</text>
+        <text x="${trackX + trackW - 14}" y="147" fill="#6B7280" font-size="10" font-family="monospace">100</text>
       </svg>
     `;
   }
@@ -144,7 +159,7 @@
   function renderAuction() {
     if (state.auction.bids.length === 0) {
       $('auctionLedgerBody').innerHTML =
-        '<tr><td colspan="6" style="text-align:center;color:#6C7894;padding:18px;">Add at least one encrypted bid to evaluate sealed settlement.</td></tr>';
+        '<tr><td colspan="6" class="empty-cell">Add at least one encrypted bid to evaluate sealed settlement.</td></tr>';
       return;
     }
 
@@ -161,11 +176,11 @@
       ? `${fmtNum(res.clearingPrice)} cUSDCMock`
       : '0 cUSDCMock';
     $('kpiLosingSealed').textContent = `${res.losingBidsEncrypted} / ${res.bidCount} Bids`;
-    $('kpiMevSaved').textContent = `~${fmtNum(res.mev.mevSavedCUsdc)} cUSDCMock`;
+    $('kpiMevSaved').textContent = `${fmtNum(res.mev.mevSavedCUsdc)} cUSDCMock`;
 
     $('poolProofBadge').textContent = res.homomorphicPool.verified ? 'VERIFIED' : 'MISMATCH';
     $('poolProofBadge').className =
-      'status-chip ' + (res.homomorphicPool.verified ? 'chip-pass' : 'chip-risk');
+      'tag ' + (res.homomorphicPool.verified ? 'tag-pass' : 'tag-risk');
     $('poolProofEquation').textContent =
       `Dec(∏ E(bᵢ) mod n²) = ${fmtNum(res.homomorphicPool.decryptedSum)} === ∑ bᵢ (${fmtNum(res.homomorphicPool.expectedSum)})`;
     $('poolCiphertextPreview').textContent = res.homomorphicPool.aggregateCiphertextPreview;
@@ -173,21 +188,25 @@
 
     $('auctionLedgerBody').innerHTML = res.publicLedger
       .map((row) => {
-        const chipCls = row.isWinner ? 'chip-winner' : 'chip-locked';
+        const tagCls = row.isWinner ? 'tag-winner' : 'tag-locked';
+        const valCls = row.isWinner ? 'is-winner' : 'is-locked';
         return `
           <tr class="${row.isWinner ? 'row-winner' : ''}">
             <td>
-              <strong>${escapeHtml(row.bidder)}</strong>
-              <div style="font-size:11px;color:#6C7894;">${escapeHtml(row.roleTag)}</div>
+              <div class="bidder-name">${escapeHtml(row.bidder)}</div>
+              <div class="bidder-role">${escapeHtml(row.roleTag)}</div>
             </td>
             <td><code>${escapeHtml(row.handlePreview)}</code></td>
-            <td><code title="${escapeHtml(row.ciphertextHex)}">${escapeHtml(row.ciphertextPreview)}</code> <span style="font-size:10.5px;color:#6C7894;">(${row.bitLength}b)</span></td>
-            <td><span class="status-chip ${chipCls}">${escapeHtml(row.aclStatus)}</span></td>
-            <td style="font-family:var(--font-mono);font-size:12px;color:${row.isWinner ? '#FFD208' : '#D8B4FE'};font-weight:700;">
-              ${escapeHtml(row.publicPlaintext)}
-            </td>
             <td>
-              <button class="btn-del" data-remove-bid="${row.index}" title="Remove bid">✕</button>
+              <code title="${escapeHtml(row.ciphertextHex)}">${escapeHtml(FHE.shortHex(row.ciphertextHex, 10, 6))}</code>
+              <span class="bit-note">${row.bitLength}b</span>
+            </td>
+            <td><span class="tag ${tagCls}">${escapeHtml(row.aclStatus)}</span></td>
+            <td class="col-right">
+              <span class="settlement-val ${valCls}">${escapeHtml(row.publicPlaintext)}</span>
+            </td>
+            <td class="col-act">
+              <button class="btn-del" data-remove-bid="${row.index}" title="Remove bid">&times;</button>
             </td>
           </tr>
         `;
@@ -197,11 +216,11 @@
     $('mevComparisonSvg').innerHTML = renderMevComparisonSvg(res.mev);
     $('mevComparisonStats').innerHTML = `
       <div class="mev-box">
-        <div class="mev-box-title accent-red">PLAINTEXT SNIPE TARGET</div>
-        <div class="mev-box-desc">Mempool bot reads top bid &amp; front-runs at <strong>${fmtNum(res.mev.snipePricePlaintext)} cUSDCMock</strong>, leaking all ${res.losingBidsEncrypted} losing bids forever.</div>
+        <div class="mev-box-title text-crimson">PLAINTEXT SNIPE TARGET</div>
+        <div class="mev-box-desc">Mempool searcher reads top bid and front-runs at <strong>${fmtNum(res.mev.snipePricePlaintext)} cUSDCMock</strong>, exposing all ${res.losingBidsEncrypted} losing bids permanently.</div>
       </div>
       <div class="mev-box">
-        <div class="mev-box-title accent-green">CIPHERBID FHE SHIELD (-${res.mev.reductionPct}%)</div>
+        <div class="mev-box-title text-emerald">CIPHERBID FHE SHIELD (-${res.mev.reductionPct}%)</div>
         <div class="mev-box-desc">Zero mempool visibility; branchless <code>FHE.gt/select</code>; estimated <strong>${fmtNum(res.mev.mevSavedCUsdc)} cUSDCMock</strong> MEV leakage prevented.</div>
       </div>
     `;
@@ -209,9 +228,10 @@
     $('opcodeTraceList').innerHTML = res.opcodeTrace
       .map((item, idx) => {
         const isLast = idx === res.opcodeTrace.length - 1;
+        const stepStr = String(item.step).padStart(2, '0');
         return `
           <li class="trace-item ${isLast ? 'trace-final' : ''}">
-            <div class="trace-op">[Step ${item.step}] ${escapeHtml(item.op)}</div>
+            <div class="trace-op"><span class="trace-step">[${stepStr}]</span>${escapeHtml(item.op)}</div>
             <div class="trace-note">${escapeHtml(item.note)}</div>
           </li>
         `;
@@ -240,36 +260,38 @@
   }
 
   // =========================================================================
-  // TAB 2: CONFIDENTIAL CREDIT & LIQUIDATION SHIELD
+  // TAB 2: CONFIDENTIAL CREDIT VAULT
   // =========================================================================
   function renderCreditGaugeSvg(publicScore, fheScore) {
-    // Semi-circular dual gauge comparison
     const r = 74;
     const circ = Math.PI * r;
     const pubDash = (publicScore / 100) * circ;
     const fheDash = (fheScore / 100) * circ;
     return `
-      <svg viewBox="0 0 460 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MEV Liquidation Hunting Exposure Gauges">
+      <svg viewBox="0 0 680 194" width="100%" style="height:auto;display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MEV Liquidation Hunting Exposure Gauges">
+        <rect x="0.5" y="0.5" width="679" height="193" rx="2" fill="#0C0F14" stroke="#222733"/>
+        <line x1="340" y1="16" x2="340" y2="178" stroke="#222733" stroke-width="1"/>
+
         <!-- Left Gauge: Public DeFi -->
-        <g transform="translate(120, 128)">
-          <path d="M -74 0 A 74 74 0 0 1 74 0" fill="none" stroke="#1E2438" stroke-width="15" stroke-linecap="round"/>
-          <path d="M -74 0 A 74 74 0 0 1 74 0" fill="none" stroke="#EF4444" stroke-width="15" stroke-linecap="round"
+        <g transform="translate(170, 122)">
+          <path d="M -74 0 A 74 74 0 0 1 74 0" fill="none" stroke="#1B202C" stroke-width="12" stroke-linecap="butt"/>
+          <path d="M -74 0 A 74 74 0 0 1 74 0" fill="none" stroke="#DC2626" stroke-width="12" stroke-linecap="butt"
                 stroke-dasharray="${pubDash.toFixed(1)} ${circ.toFixed(1)}"/>
-          <text x="0" y="-18" text-anchor="middle" fill="#FCA5A5" font-family="monospace" font-size="26" font-weight="800">${publicScore}</text>
-          <text x="0" y="2" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="11">/ 100 MEV RISK</text>
-          <text x="0" y="34" text-anchor="middle" fill="#F4F6FC" font-size="12.5" font-weight="700">Public Transparent DeFi</text>
-          <text x="0" y="50" text-anchor="middle" fill="#EF4444" font-size="11">Exact liquidation price visible</text>
+          <text x="0" y="-16" text-anchor="middle" fill="#F87171" font-family="monospace" font-size="28" font-weight="600">${publicScore}</text>
+          <text x="0" y="3" text-anchor="middle" fill="#6B7280" font-family="monospace" font-size="10.5">/ 100 MEV RISK</text>
+          <text x="0" y="35" text-anchor="middle" fill="#F3F4F6" font-size="12.5" font-weight="600">Public Transparent DeFi</text>
+          <text x="0" y="52" text-anchor="middle" fill="#F87171" font-size="11" font-family="monospace">Liquidation trigger visible</text>
         </g>
 
         <!-- Right Gauge: CipherBid FHE -->
-        <g transform="translate(340, 128)">
-          <path d="M -74 0 A 74 74 0 0 1 74 0" fill="none" stroke="#1E2438" stroke-width="15" stroke-linecap="round"/>
-          <path d="M -74 0 A 74 74 0 0 1 74 0" fill="none" stroke="#22C55E" stroke-width="15" stroke-linecap="round"
+        <g transform="translate(510, 122)">
+          <path d="M -74 0 A 74 74 0 0 1 74 0" fill="none" stroke="#1B202C" stroke-width="12" stroke-linecap="butt"/>
+          <path d="M -74 0 A 74 74 0 0 1 74 0" fill="none" stroke="#10B981" stroke-width="12" stroke-linecap="butt"
                 stroke-dasharray="${fheDash.toFixed(1)} ${circ.toFixed(1)}"/>
-          <text x="0" y="-18" text-anchor="middle" fill="#86EFAC" font-family="monospace" font-size="26" font-weight="800">${fheScore}</text>
-          <text x="0" y="2" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="11">/ 100 PROTECTED</text>
-          <text x="0" y="34" text-anchor="middle" fill="#FFD208" font-size="12.5" font-weight="700">CipherBid Zama fhEVM</text>
-          <text x="0" y="50" text-anchor="middle" fill="#22C55E" font-size="11">Collateral &amp; debt sealed via FHE</text>
+          <text x="0" y="-16" text-anchor="middle" fill="#34D399" font-family="monospace" font-size="28" font-weight="600">${fheScore}</text>
+          <text x="0" y="3" text-anchor="middle" fill="#6B7280" font-family="monospace" font-size="10.5">/ 100 SHIELDED</text>
+          <text x="0" y="35" text-anchor="middle" fill="#E2B13C" font-size="12.5" font-weight="600">CipherBid Zama fhEVM</text>
+          <text x="0" y="52" text-anchor="middle" fill="#34D399" font-size="11" font-family="monospace">Collateral &amp; debt sealed</text>
         </g>
       </svg>
     `;
@@ -282,26 +304,28 @@
       { label: 'Oracle Sandwich Targeting', pub: 91, fhe: 8 },
       { label: 'Borrow Ceiling Probing', pub: 88, fhe: 5 }
     ];
+    const barX = 20;
+    const barW = 500;
     let rows = '';
     metrics.forEach((m, idx) => {
-      const y = 26 + idx * 46;
-      const pubW = Math.round((m.pub / 100) * 235);
-      const fheW = Math.max(8, Math.round((m.fhe / 100) * 235));
+      const y = 26 + idx * 48;
+      const pubW = Math.round((m.pub / 100) * barW);
+      const fheW = Math.max(8, Math.round((m.fhe / 100) * barW));
       rows += `
-        <text x="14" y="${y}" fill="#CBD5F5" font-size="11.5" font-weight="700">${m.label}</text>
-        <rect x="14" y="${y + 7}" width="235" height="9" rx="4" fill="#171C2D"/>
-        <rect x="14" y="${y + 7}" width="${pubW}" height="9" rx="4" fill="#EF4444"/>
-        <text x="258" y="${y + 15}" fill="#FCA5A5" font-family="monospace" font-size="10.5">Public ${m.pub}%</text>
+        <text x="${barX}" y="${y}" fill="#D1D5DB" font-size="12" font-weight="600">${m.label}</text>
+        <rect x="${barX}" y="${y + 7}" width="${barW}" height="8" rx="1" fill="#171B24"/>
+        <rect x="${barX}" y="${y + 7}" width="${pubW}" height="8" rx="1" fill="#DC2626"/>
+        <text x="${barX + barW + 14}" y="${y + 15}" fill="#F87171" font-family="monospace" font-size="11">Public ${String(m.pub).padStart(3, ' ')}%</text>
 
-        <rect x="14" y="${y + 20}" width="235" height="9" rx="4" fill="#171C2D"/>
-        <rect x="14" y="${y + 20}" width="${fheW}" height="9" rx="4" fill="#A855F7"/>
-        <text x="258" y="${y + 28}" fill="#D8B4FE" font-family="monospace" font-size="10.5">CipherBid ${m.fhe}%</text>
+        <rect x="${barX}" y="${y + 19}" width="${barW}" height="8" rx="1" fill="#171B24"/>
+        <rect x="${barX}" y="${y + 19}" width="${fheW}" height="8" rx="1" fill="#10B981"/>
+        <text x="${barX + barW + 14}" y="${y + 27}" fill="#34D399" font-family="monospace" font-size="11">FHE    ${String(m.fhe).padStart(3, ' ')}%</text>
       `;
     });
 
     return `
-      <svg viewBox="0 0 460 218" width="100%" height="218" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Attack Surface Reduction Bars">
-        <rect x="0" y="0" width="460" height="218" rx="10" fill="#090C14" stroke="rgba(148,163,184,0.14)"/>
+      <svg viewBox="0 0 680 222" width="100%" style="height:auto;display:block;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Attack Surface Reduction Bars">
+        <rect x="0.5" y="0.5" width="679" height="221" rx="2" fill="#0C0F14" stroke="#222733"/>
         ${rows}
       </svg>
     `;
@@ -317,13 +341,13 @@
     });
 
     $('creditHealthBadge').textContent = res.isSolvent ? 'SOLVENT (ebool=1)' : 'LIQUIDATABLE (ebool=0)';
-    $('creditHealthBadge').className = 'kpi-value ' + (res.isSolvent ? 'accent-green' : 'accent-red');
+    $('creditHealthBadge').className = 'kpi-value ' + (res.isSolvent ? 'kpi-emerald-text' : 'text-crimson');
     $('creditLtvValue').textContent = `${res.effectiveLtvPct.toFixed(2)}%`;
-    $('creditHealthFactor').textContent = res.healthFactor >= 99 ? '∞' : res.healthFactor.toFixed(3);
+    $('creditHealthFactor').textContent = res.healthFactor >= 99 ? 'INF' : res.healthFactor.toFixed(3);
     $('creditHeadroom').textContent = `${fmtNum(res.headroom)} cUSDCMock`;
 
-    $('creditProofStatus').textContent = res.homomorphicVerified ? 'HOMOMORPHIC PROOF PASS' : 'ERROR';
-    $('creditProofStatus').className = 'status-chip ' + (res.homomorphicVerified ? 'chip-pass' : 'chip-risk');
+    $('creditProofStatus').textContent = res.homomorphicVerified ? 'PROOF PASS' : 'ERROR';
+    $('creditProofStatus').className = 'tag ' + (res.homomorphicVerified ? 'tag-pass' : 'tag-risk');
 
     $('creditCtCollateral').textContent = res.ciphertexts.collateral;
     $('creditCtDebt').textContent = res.ciphertexts.debt;
@@ -334,28 +358,28 @@
     $('creditDisclosureBody').innerHTML = `
       <tr>
         <td><strong>Collateral Deposit</strong></td>
-        <td><span class="status-chip chip-locked">ENCRYPTED (ACL LOCKED)</span></td>
-        <td style="font-family:var(--font-mono);color:#FFD208;">${fmtNum(res.collateralAmount)} cUSDCMock</td>
+        <td><span class="tag tag-locked">ENCRYPTED (ACL LOCKED)</span></td>
+        <td class="col-right"><span class="settlement-val is-winner">${fmtNum(res.collateralAmount)} cUSDCMock</span></td>
       </tr>
       <tr>
         <td><strong>Borrowed Debt</strong></td>
-        <td><span class="status-chip chip-locked">ENCRYPTED (ACL LOCKED)</span></td>
-        <td style="font-family:var(--font-mono);color:#FFD208;">${fmtNum(res.debtAmount)} cUSDCMock</td>
+        <td><span class="tag tag-locked">ENCRYPTED (ACL LOCKED)</span></td>
+        <td class="col-right"><span class="settlement-val is-winner">${fmtNum(res.debtAmount)} cUSDCMock</span></td>
       </tr>
       <tr>
         <td><strong>Exact Liquidation Trigger</strong></td>
-        <td><span class="status-chip chip-locked">ENCRYPTED (ACL LOCKED)</span></td>
-        <td style="font-family:var(--font-mono);color:#D8B4FE;">${res.liquidationLtvPct.toFixed(1)}% LTV (HF ${res.healthFactor.toFixed(3)})</td>
+        <td><span class="tag tag-locked">ENCRYPTED (ACL LOCKED)</span></td>
+        <td class="col-right"><span class="mono-val">${res.liquidationLtvPct.toFixed(1)}% LTV (HF ${res.healthFactor >= 99 ? 'INF' : res.healthFactor.toFixed(3)})</span></td>
       </tr>
       <tr>
         <td><strong>1-Bit Solvency Predicate</strong></td>
-        <td><span class="status-chip ${res.isSolvent ? 'chip-pass' : 'chip-risk'}">${res.isSolvent ? 'SOLVENT (1)' : 'LIQUIDATABLE (0)'}</span></td>
-        <td style="font-family:var(--font-mono);color:${res.canBorrowMore ? '#86EFAC' : '#FCA5A5'};">${res.canBorrowMore ? 'Within Max Borrow Limit' : 'Borrow Capped (FHE.select -> 0)'}</td>
+        <td><span class="tag ${res.isSolvent ? 'tag-pass' : 'tag-risk'}">${res.isSolvent ? 'SOLVENT (1)' : 'LIQUIDATABLE (0)'}</span></td>
+        <td class="col-right"><span class="mono-val ${res.canBorrowMore ? 'text-emerald' : 'text-crimson'}">${res.canBorrowMore ? 'Within Max Borrow Limit' : 'Borrow Capped (FHE.select -> 0)'}</span></td>
       </tr>
     `;
 
     $('creditMevHeadline').innerHTML =
-      `CipherBid cuts liquidation-hunting MEV exposure from <strong class="accent-red">${res.mev.publicExposure}/100</strong> down to <strong class="accent-green">${res.mev.fheExposure}/100</strong> (<strong>-${res.mev.reductionPct}%</strong>) by sealing collateral &amp; debt balances inside ERC-7984 + fhEVM.`;
+      `CipherBid reduces liquidation-hunting MEV exposure from <strong class="text-crimson">${res.mev.publicExposure}/100</strong> to <strong class="text-emerald">${res.mev.fheExposure}/100</strong> (<strong>-${res.mev.reductionPct}%</strong>) by sealing collateral and debt inside ERC-7984 + fhEVM.`;
     $('creditGaugeSvg').innerHTML = renderCreditGaugeSvg(res.mev.publicExposure, res.mev.fheExposure);
     $('creditMevBarsSvg').innerHTML = renderCreditBarsSvg(res);
   }
@@ -374,7 +398,7 @@
   }
 
   // =========================================================================
-  // TAB 3: HOMOMORPHIC MATH LAB & FHE.sol EXPLORER
+  // TAB 3: FHE AUDIT & HOMOMORPHIC MATH LAB
   // =========================================================================
   function renderMathLab(forceRerandOnly) {
     const kp = state.math.keyPair;
@@ -410,41 +434,41 @@
       return `
         <div class="law-head">
           <span class="law-title">${title}</span>
-          <span class="status-chip ${pass ? 'chip-pass' : 'chip-risk'}">${pass ? 'PASS' : 'FAIL'}</span>
+          <span class="tag ${pass ? 'tag-pass' : 'tag-risk'}">${pass ? 'PASS' : 'FAIL'}</span>
         </div>
         <div class="law-formula">${formula}</div>
         <div class="law-result">${detail}</div>
       `;
     }
 
-    $('mathLawAdd').className = 'law-card ' + (addOk ? 'pass' : '');
+    $('mathLawAdd').className = 'law-cell ' + (addOk ? 'pass' : '');
     $('mathLawAdd').innerHTML = renderLaw(
-      '1. Additive Homomorphism',
+      '01. Additive Homomorphism',
       'Dec(E(a) · E(b) mod n²) === a + b',
       `Decrypted: <strong>${fmtNum(decAdd)}</strong> (expected ${fmtNum(a + b)})`,
       addOk
     );
 
-    $('mathLawMul').className = 'law-card ' + (mulOk ? 'pass' : '');
+    $('mathLawMul').className = 'law-cell ' + (mulOk ? 'pass' : '');
     $('mathLawMul').innerHTML = renderLaw(
-      '2. Homomorphic Scalar Multiply',
+      '02. Homomorphic Scalar Multiply',
       'Dec(E(a)^k mod n²) === k · a',
       `Decrypted: <strong>${fmtNum(decMul)}</strong> (expected ${fmtNum(a * k)})`,
       mulOk
     );
 
-    $('mathLawSub').className = 'law-card ' + (subOk ? 'pass' : '');
+    $('mathLawSub').className = 'law-cell ' + (subOk ? 'pass' : '');
     $('mathLawSub').innerHTML = renderLaw(
-      '3. Modular Inverse Subtraction',
-      canSub ? 'Dec(E(a) · E(b)⁻¹ mod n²) === a − b' : 'Dec(E(b) · E(a)⁻¹ mod n²) === b − a',
+      '03. Modular Inverse Subtraction',
+      canSub ? 'Dec(E(a) · E(b)⁻¹ mod n²) === a - b' : 'Dec(E(b) · E(a)⁻¹ mod n²) === b - a',
       `Decrypted: <strong>${fmtNum(decSub)}</strong> (expected ${fmtNum(subExpected)})`,
       subOk
     );
 
-    $('mathLawRerand').className = 'law-card ' + (rerandOk ? 'pass' : '');
+    $('mathLawRerand').className = 'law-cell ' + (rerandOk ? 'pass' : '');
     $('mathLawRerand').innerHTML = renderLaw(
-      forceRerandOnly ? '4. Fresh IND-CPA Rerandomization ✓' : '4. IND-CPA Rerandomization',
-      'E\'(a) = E(a) · rⁿ mod n² ≠ E(a)',
+      forceRerandOnly ? '04. IND-CPA Rerandomization (Refreshed)' : '04. IND-CPA Rerandomization',
+      "E'(a) = E(a) · r^n mod n² != E(a)",
       `Distinct CT: <strong>${ea !== eaRerand}</strong> | Dec(E'(a)) = <strong>${fmtNum(decRerand)}</strong>`,
       rerandOk
     );
@@ -463,7 +487,7 @@
           <tr>
             <td><strong>${escapeHtml(r[0])}</strong></td>
             <td><code>${escapeHtml(r[1])}</code></td>
-            <td style="font-family:var(--font-mono);color:#FFD208;font-weight:700;">${escapeHtml(r[2])}</td>
+            <td class="col-right"><span class="settlement-val is-winner">${escapeHtml(r[2])}</span></td>
           </tr>
         `
       )
@@ -479,26 +503,26 @@
   }
 
   // =========================================================================
-  // TAB 4: LIVE BSC TESTNET ZAMA PROTOCOL INSPECTOR
+  // TAB 4: ON-CHAIN CONTRACTS (LIVE BSC TESTNET INSPECTOR)
   // =========================================================================
   function renderRpcReport(report) {
     state.rpcReport = report;
     const isLive = report.live === true;
 
-    // Update top header provenance pill
-    const pill = $('headerRpcPill');
-    if (pill) {
-      pill.className = 'pill ' + (isLive ? 'pill-onchain' : 'pill-fallback');
-      pill.innerHTML = isLive
-        ? `<span class="dot dot-green"></span><span>ON-CHAIN VERIFIED RPC · BSC #${fmtNum(report.blockNumber)}</span>`
-        : `<span class="dot dot-amber"></span><span>SNAPSHOT FALLBACK · BSC #${fmtNum(report.blockNumber)}</span>`;
+    // Single-line monospace desk network readout (zero pill border)
+    const readout = $('headerRpcPill');
+    if (readout) {
+      readout.className = 'desk-net-readout' + (isLive ? '' : ' is-fallback');
+      readout.innerHTML = isLive
+        ? `<span class="net-sq net-live" aria-hidden="true"></span><span>BSC Testnet · Chain 97 · #${fmtNum(report.blockNumber)}</span>`
+        : `<span class="net-sq net-fallback" aria-hidden="true"></span><span>BSC Testnet · Chain 97 · Snapshot #${fmtNum(report.blockNumber)}</span>`;
     }
 
     const banner = $('rpcProvenanceBanner');
     banner.className = 'rpc-provenance-banner ' + (isLive ? 'live' : 'fallback');
     $('rpcProvenanceDetail').textContent = isLive
-      ? `LIVE ON-CHAIN VERIFIED RPC · ${report.rpcUrl} · Chain ${report.chainId} · Block #${fmtNum(report.blockNumber)} · Latency ${report.latencyMs} ms`
-      : `${report.provenance} (${report.fallbackReason || 'Offline mode — click Query Live BSC Testnet RPC to retry'})`;
+      ? `ON-CHAIN VERIFIED RPC · ${report.rpcUrl} · Chain ${report.chainId} · Block #${fmtNum(report.blockNumber)} · Latency ${report.latencyMs} ms`
+      : `${report.provenance} (${report.fallbackReason || 'Offline mode — click Query Live BSC RPC to retry'})`;
 
     $('rpcChainId').textContent = `${report.chainId} (BSC Testnet)`;
     $('rpcBlockNumber').textContent = `#${fmtNum(report.blockNumber)}`;
@@ -509,21 +533,21 @@
 
     const cc = report.crossChecks || {};
     $('rpcCrossChecks').innerHTML = [
-      ['All 3 Zama Contracts Have Live Bytecode', cc.allThreeContractsHaveBytecode],
-      ['cUSDCMock Supports ERC-7984 (0x4958f2a4)', cc.cUsdcSupportsERC7984],
-      ['cUSDCMock.underlying() === USDCMock', cc.cUsdcUnderlyingMatchesUsdcMock],
-      ['cUSDCMock & TokenRegistry Share Zama Owner', cc.sharedZamaAdminOwner]
+      ['3 Zama Contracts Live Bytecode', cc.allThreeContractsHaveBytecode],
+      ['cUSDCMock ERC-7984 (0x4958f2a4)', cc.cUsdcSupportsERC7984],
+      ['cUSDCMock.underlying === USDCMock', cc.cUsdcUnderlyingMatchesUsdcMock],
+      ['Shared Zama Admin Owner', cc.sharedZamaAdminOwner]
     ]
       .map(
         ([label, ok]) =>
-          `<div class="check-pill">${ok ? '✓ PASS' : '✕ FAIL'} · ${escapeHtml(label)}</div>`
+          `<div class="check-item"><span class="check-status ${ok ? 'pass' : 'fail'}">${ok ? 'PASS' : 'FAIL'}</span><span>${escapeHtml(label)}</span></div>`
       )
       .join('');
 
     const cards = Object.values(report.contracts).map((c) => {
       const kvs = [
         ['Bytecode Size', `${fmtNum(c.bytecodeBytes)} bytes`],
-        ['Deployment Pattern', c.isEip1967Proxy ? 'EIP-1967 Upgradeable Proxy' : 'Direct Deployment']
+        ['Deployment Pattern', c.isEip1967Proxy ? 'EIP-1967 Proxy' : 'Direct Contract']
       ];
       if (c.implementationAddress) {
         kvs.push(['EIP-1967 Impl', `${FHE.shortHex(c.implementationAddress, 12, 8)} (${fmtNum(c.implementationBytecodeBytes)} B)`]);
@@ -544,10 +568,10 @@
               <div class="contract-name">${escapeHtml(c.key)}</div>
               <div class="contract-role">${escapeHtml(c.role || c.label)}</div>
             </div>
-            <span class="status-chip chip-pass">${c.hasCode ? 'DEPLOYED' : 'EMPTY'}</span>
+            <span class="tag tag-pass">${c.hasCode ? 'DEPLOYED' : 'EMPTY'}</span>
           </div>
           <div class="contract-addr">${escapeHtml(c.address)}</div>
-          <div>
+          <div class="contract-kv-wrap">
             ${kvs
               .map(([k, v]) => `<div class="contract-kv"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`)
               .join('')}
@@ -564,13 +588,13 @@
     const btn = $('probeRpcBtn');
     const url = $('rpcEndpointSelect').value;
     btn.disabled = true;
-    btn.textContent = 'Probing BSC Testnet...';
+    btn.textContent = 'Querying Chain 97...';
     try {
       const report = await ZAMA.probeLive(url);
       renderRpcReport(report);
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Query Live BSC Testnet RPC';
+      btn.textContent = 'Query Live BSC RPC';
     }
   }
 
@@ -722,7 +746,7 @@
       const txt = FHE.SOLIDITY_SNIPPETS[state.activeSolFile] || '';
       try {
         await navigator.clipboard.writeText(txt);
-        $('copySolCodeBtn').textContent = 'Copied!';
+        $('copySolCodeBtn').textContent = 'Copied';
         setTimeout(() => { $('copySolCodeBtn').textContent = 'Copy'; }, 1200);
       } catch (_e) {
         $('copySolCodeBtn').textContent = 'Select & Ctrl+C';
@@ -741,7 +765,7 @@
     renderCredit();
     renderMathLab(false);
     renderSolidityViewer('CipherBidAuction.sol');
-    // Immediately render genuine verified snapshot, then auto-upgrade to live BSC Testnet RPC!
+    // Immediately render genuine verified snapshot, then auto-upgrade to live BSC Testnet RPC
     renderRpcReport(ZAMA.VERIFIED_SNAPSHOT);
     runLiveRpcProbe();
   }
