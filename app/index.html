@@ -3,197 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CipherBid BSC — Zama fhEVM &amp; ERC-7984 Confidential Finance Studio</title>
+  <title>CipherBid BSC — Institutional Sealed-Bid Auction &amp; Confidential Credit Desk</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230A0C10'/%3E%3Crect x='2' y='2' width='20' height='20' fill='none' stroke='%232D3445' stroke-width='1.5'/%3E%3Cpolygon points='12,5 19,12 12,19 5,12' fill='none' stroke='%23CA8A04' stroke-width='1.8'/%3E%3Crect x='10' y='10' width='4' height='4' fill='%23F3F4F6'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow glow-yellow" aria-hidden="true"></div>
-  <div class="bg-glow glow-violet" aria-hidden="true"></div>
-
-  <div class="app-shell">
-    <!-- Top Flagship Header -->
-    <header class="top-header">
-      <div class="brand-group">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 44 44" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="22,2 40,12 40,32 22,42 4,32 4,12" fill="#10131F" stroke="#FFD208" stroke-width="2.2"/>
-            <polygon points="22,8 34,15 34,29 22,36 10,29 10,15" fill="rgba(168,85,247,0.18)" stroke="#A855F7" stroke-width="1.5"/>
-            <rect x="16" y="20" width="12" height="9" rx="2" fill="#FFD208"/>
-            <path d="M18.5 20V16.8C18.5 14.9 20.1 13.4 22 13.4C23.9 13.4 25.5 14.9 25.5 16.8V20" stroke="#FFD208" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="22" cy="24.5" r="1.4" fill="#08090F"/>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title-row">
-            <h1>CipherBid <span class="accent-yellow">BSC</span></h1>
-            <span class="track-tag">ZAMA fhEVM · ERC-7984</span>
-          </div>
-          <p class="brand-subtitle">
-            Sealed-Bid Institutional Auctions &amp; Confidential Collateral Credit Vaults on BNB Smart Chain Testnet (Chain 97)
-          </p>
-        </div>
+  <!-- Institutional Desk Header (Single-Row Wordmark + Underlined Nav + Chain Readout) -->
+  <header class="desk-header">
+    <div class="desk-header-inner">
+      <div class="brand-wordmark">
+        <svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" stroke="#2D3445" stroke-width="1.5"/>
+          <polygon points="12,5 19,12 12,19 5,12" stroke="#CA8A04" stroke-width="1.6" fill="none"/>
+          <rect x="10.2" y="10.2" width="3.6" height="3.6" fill="#F3F4F6"/>
+        </svg>
+        <h1 class="wordmark-title">CipherBid <span class="wordmark-desk">BSC</span></h1>
       </div>
 
-      <div class="provenance-stack">
-        <div id="headerRpcPill" class="pill pill-onchain">
-          <span class="dot dot-green"></span>
-          <span>ON-CHAIN VERIFIED RPC · BSC TESTNET 97</span>
-        </div>
-        <div class="pill pill-sim">
-          <span class="dot dot-violet"></span>
-          <span>IN-BROWSER HOMOMORPHIC SIMULATION · PAILLIER + fhEVM MODEL</span>
-        </div>
-        <div id="headerKeyPill" class="pill pill-meta">
-          <span>KEY: 256-BIT PAILLIER</span>
-        </div>
+      <nav class="desk-nav" role="tablist" aria-label="CipherBid BSC Desk Workspaces">
+        <button id="tabBtn-auction" class="nav-tab active" role="tab" aria-selected="true" data-tab="auction">Sealed-Bid Auction</button>
+        <button id="tabBtn-credit" class="nav-tab" role="tab" aria-selected="false" data-tab="credit">Credit Vault</button>
+        <button id="tabBtn-math" class="nav-tab" role="tab" aria-selected="false" data-tab="math">FHE Audit</button>
+        <button id="tabBtn-rpc" class="nav-tab" role="tab" aria-selected="false" data-tab="rpc">On-Chain Contracts</button>
+      </nav>
+
+      <div id="headerRpcPill" class="desk-net-readout">
+        <span class="net-sq net-live" aria-hidden="true"></span>
+        <span>BSC Testnet · Chain 97</span>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Primary 4-Tab Navigation -->
-    <nav class="tab-nav" role="tablist" aria-label="CipherBid BSC Workspace Tabs">
-      <button id="tabBtn-auction" class="tab-btn active" role="tab" aria-selected="true" data-tab="auction">
-        <span class="tab-num">01</span>
-        <span>Sealed-Bid FHE Auction Studio</span>
-      </button>
-      <button id="tabBtn-credit" class="tab-btn" role="tab" aria-selected="false" data-tab="credit">
-        <span class="tab-num">02</span>
-        <span>Confidential Credit &amp; Liquidation Shield</span>
-      </button>
-      <button id="tabBtn-math" class="tab-btn" role="tab" aria-selected="false" data-tab="math">
-        <span class="tab-num">03</span>
-        <span>Homomorphic Math Lab (FHE.sol)</span>
-      </button>
-      <button id="tabBtn-rpc" class="tab-btn" role="tab" aria-selected="false" data-tab="rpc">
-        <span class="tab-num">04</span>
-        <span>Live BSC Testnet Zama Inspector</span>
-      </button>
-    </nav>
-
+  <main class="desk-shell">
     <!-- =====================================================================
-         TAB 1: SEALED-BID FHE AUCTION STUDIO
+         TAB 1: SEALED-BID AUCTION DESK
          ===================================================================== -->
-    <section id="tabPanel-auction" class="tab-panel active" role="tabpanel">
-      <div class="panel-banner">
-        <div>
-          <h2>Sealed-Bid Institutional Auction Studio</h2>
+    <section id="tabPanel-auction" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtn-auction">
+      <div class="desk-subheader">
+        <div class="desk-title-block">
+          <h2>Sealed-Bid Institutional Auction Desk</h2>
           <p>
-            Every bid is encrypted client-side with genuine Paillier ciphertexts and evaluated via branchless
-            <code>FHE.gt</code> + <code>FHE.select</code>. At settlement, ONLY the winner &amp; clearing price open via KMS while losing bids remain permanently ACL-locked.
+            Client-side Paillier ciphertexts evaluated via branchless <code>FHE.gt</code> and <code>FHE.select</code>.
+            At settlement, only the winning allocation and clearing price decrypt via KMS; losing bids remain ACL-locked.
           </p>
         </div>
-        <span class="inline-badge badge-sim">IN-BROWSER HOMOMORPHIC SIMULATION · NOT BROADCAST ON-CHAIN</span>
+        <div class="provenance-note">IN-BROWSER HOMOMORPHIC SIMULATION · NOT BROADCAST ON-CHAIN</div>
       </div>
 
-      <!-- Preset Strip -->
-      <div class="preset-bar">
-        <span class="preset-label">SCENARIO PRESETS:</span>
-        <button id="presetRwaBtn" class="btn btn-preset active">RWA Treasury Bond Auction</button>
-        <button id="presetVickreyBtn" class="btn btn-preset">NFT Reserve Vickrey Auction</button>
-        <button id="presetMevBtn" class="btn btn-preset">MEV Sniping Defense</button>
-        <div class="preset-spacer"></div>
-        <button id="rekeyAuctionBtn" class="btn btn-secondary">Re-Key Paillier</button>
-        <button id="runAuctionBtn" class="btn btn-primary">Seal &amp; Settle Auction</button>
-      </div>
-
-      <!-- KPI Strip -->
-      <div class="kpi-grid">
-        <div class="kpi-card kpi-gold">
-          <div class="kpi-label">SELECTIVELY REVEALED WINNER</div>
-          <div id="kpiWinner" class="kpi-value">—</div>
-          <div class="kpi-sub">ACL: Publicly Decryptable via KMS</div>
+      <!-- Scenario & Execution Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <span class="toolbar-label">DESK SCENARIO</span>
+          <div class="segmented-bar" role="group" aria-label="Auction Scenario Presets">
+            <button id="presetRwaBtn" class="btn btn-preset active">RWA Treasury Bond</button>
+            <button id="presetVickreyBtn" class="btn btn-preset">Vickrey 2nd-Price</button>
+            <button id="presetMevBtn" class="btn btn-preset">MEV Sniping Defense</button>
+          </div>
         </div>
-        <div class="kpi-card kpi-violet">
+        <div class="toolbar-actions">
+          <button id="rekeyAuctionBtn" class="btn btn-secondary">Rotate Paillier Key</button>
+          <button id="runAuctionBtn" class="btn btn-primary">Seal &amp; Settle Lot</button>
+        </div>
+      </div>
+
+      <!-- Unified Institutional Telemetry Rail -->
+      <div class="kpi-rail">
+        <div class="kpi-cell">
+          <div class="kpi-label">SELECTIVELY REVEALED WINNER</div>
+          <div id="kpiWinner" class="kpi-value kpi-gold-text">—</div>
+          <div class="kpi-sub">ACL: Public KMS Decryption</div>
+        </div>
+        <div class="kpi-cell">
           <div class="kpi-label">CLEARING PRICE (cUSDCMock)</div>
           <div id="kpiClearingPrice" class="kpi-value">—</div>
           <div class="kpi-sub">ERC-7984 Settlement · 0xbD87...9e78</div>
         </div>
-        <div class="kpi-card kpi-green">
-          <div class="kpi-label">LOSING BIDS SEALED FOREVER</div>
+        <div class="kpi-cell">
+          <div class="kpi-label">LOSING BIDS SEALED</div>
           <div id="kpiLosingSealed" class="kpi-value">—</div>
           <div class="kpi-sub">Zero loser valuation leakage on-chain</div>
         </div>
-        <div class="kpi-card kpi-cyan">
+        <div class="kpi-cell">
           <div class="kpi-label">EST. MEV SNIPING SAVED</div>
-          <div id="kpiMevSaved" class="kpi-value">—</div>
-          <div class="kpi-sub">Mempool exposure cut 93% → 6%</div>
+          <div id="kpiMevSaved" class="kpi-value kpi-emerald-text">—</div>
+          <div class="kpi-sub">Mempool exposure reduced 93% to 6%</div>
         </div>
       </div>
 
       <!-- Main Split Workspace -->
       <div class="grid-two-asym">
-        <!-- Left Column: Auction Config + Add Encrypted Bid + Ledger -->
+        <!-- Left Column: Order Entry, Pool Proof & Sealed Order Book -->
         <div class="col-stack">
-          <div class="card">
-            <div class="card-header">
-              <h3>Auction Configuration &amp; Encrypted Bid Submission</h3>
-              <span class="micro-tag">CipherBidAuction.sol</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Lot Specification &amp; Encrypted Bid Entry</h3>
+              <span class="panel-meta">CipherBidAuction.sol</span>
             </div>
-            <div class="form-row-3">
-              <label class="field">
-                <span>Auction Lot Title</span>
-                <input id="auctionTitleInput" type="text" value="RWA Treasury Bond Tranche #04" />
-              </label>
-              <label class="field">
-                <span>Pricing Mechanism</span>
-                <select id="auctionModeSelect">
-                  <option value="FIRST_PRICE">First-Price Sealed Bid</option>
-                  <option value="SECOND_PRICE_VICKREY">Second-Price Vickrey (2nd Highest)</option>
-                </select>
-              </label>
-              <label class="field">
-                <span>Encrypted Reserve (cUSDCMock)</span>
-                <input id="auctionReserveInput" type="number" min="0" step="1000" value="240000" />
-              </label>
-            </div>
-            <div class="divider"></div>
-            <div class="form-row-bid">
-              <label class="field">
-                <span>New Institutional Bidder Alias</span>
-                <input id="newBidderInput" type="text" placeholder="e.g. Nexus Treasury Fund" />
-              </label>
-              <label class="field">
-                <span>Bid Amount (cUSDCMock)</span>
-                <input id="newBidAmountInput" type="number" min="1" step="500" placeholder="385000" />
-              </label>
-              <div class="field-actions">
-                <button id="addBidBtn" class="btn btn-primary">+ Encrypt &amp; Add Bid</button>
-                <button id="resetBidsBtn" class="btn btn-ghost">Reset</button>
+            <div class="panel-body">
+              <div class="form-row-3">
+                <label class="field">
+                  <span>Auction Lot Title</span>
+                  <input id="auctionTitleInput" type="text" value="RWA Treasury Bond Tranche #04 (cUSDCMock)" />
+                </label>
+                <label class="field">
+                  <span>Clearing Mechanism</span>
+                  <select id="auctionModeSelect">
+                    <option value="FIRST_PRICE">First-Price Sealed Bid</option>
+                    <option value="SECOND_PRICE_VICKREY">Second-Price Vickrey (2nd Highest)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Encrypted Reserve (cUSDCMock)</span>
+                  <input id="auctionReserveInput" class="num-input" type="number" min="0" step="1000" value="240000" />
+                </label>
+              </div>
+              <div class="hairline-sep"></div>
+              <div class="form-row-bid">
+                <label class="field">
+                  <span>Counterparty Desk Alias</span>
+                  <input id="newBidderInput" type="text" placeholder="e.g. Nexus Treasury Fund" />
+                </label>
+                <label class="field">
+                  <span>Sealed Bid Amount (cUSDCMock)</span>
+                  <input id="newBidAmountInput" class="num-input" type="number" min="1" step="500" placeholder="385000" />
+                </label>
+                <div class="field-actions">
+                  <button id="addBidBtn" class="btn btn-gold-outline">Encrypt &amp; Submit</button>
+                  <button id="resetBidsBtn" class="btn btn-ghost">Reset Lot</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Homomorphic Pool Verification Banner -->
-          <div class="proof-banner">
+          <!-- Homomorphic Pool Verification Bar -->
+          <div class="proof-strip">
             <div class="proof-top">
               <div class="proof-title">
-                <span id="poolProofBadge" class="status-chip chip-pass">VERIFIED</span>
-                <strong>Homomorphic Pool Sum Proof</strong>
+                <span id="poolProofBadge" class="tag tag-pass">VERIFIED</span>
+                <span class="proof-heading">Homomorphic Pool Sum Invariant</span>
               </div>
               <code id="poolProofEquation" class="mono-eq">Dec(∏ E(bᵢ) mod n²) === ∑ bᵢ</code>
             </div>
             <div class="proof-meta">
-              <span>Aggregate Product Ciphertext: <code id="poolCiphertextPreview">—</code></span>
-              <span>Decrypted Aggregate Pool: <strong id="poolDecryptedSum" class="accent-yellow">—</strong></span>
+              <span>Aggregate Product CT: <code id="poolCiphertextPreview">—</code></span>
+              <span>Decrypted Aggregate Pool: <strong id="poolDecryptedSum" class="text-gold">—</strong></span>
             </div>
           </div>
 
           <!-- Encrypted Bid Ledger -->
-          <div class="card">
-            <div class="card-header">
-              <h3>On-Chain Public Settlement Ledger (ACL Enforced)</h3>
-              <span class="micro-tag">Losing Bids Permanently Encrypted</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Public On-Chain Settlement Ledger</h3>
+              <span class="panel-meta">ACL Enforced · Losing Bids Permanently Sealed</span>
             </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Bidder</th>
-                    <th>fhEVM Handle</th>
+                    <th>Counterparty</th>
+                    <th>fhEVM Handle (euint64)</th>
                     <th>Paillier Ciphertext (mod n²)</th>
-                    <th>ACL Status</th>
-                    <th>Public On-Chain View</th>
-                    <th></th>
+                    <th>ACL Policy</th>
+                    <th class="col-right">Public Settlement View</th>
+                    <th class="col-act"></th>
                   </tr>
                 </thead>
                 <tbody id="auctionLedgerBody"></tbody>
@@ -202,21 +174,23 @@
           </div>
         </div>
 
-        <!-- Right Column: MEV Leakage Simulator + fhEVM Opcode Trace -->
+        <!-- Right Column: MEV Exposure Telemetry & Coprocessor Opcode Trace -->
         <div class="col-stack">
-          <div class="card">
-            <div class="card-header">
-              <h3>MEV Front-Running &amp; Bid Sniping Defense</h3>
-              <span class="micro-tag">Plaintext vs CipherBid FHE</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Mempool Leakage &amp; Sniping Defense</h3>
+              <span class="panel-meta">Plaintext vs Zama fhEVM</span>
             </div>
-            <div id="mevComparisonSvg" class="svg-container"></div>
-            <div id="mevComparisonStats" class="mev-stats-grid"></div>
+            <div class="panel-body">
+              <div id="mevComparisonSvg" class="svg-container"></div>
+              <div id="mevComparisonStats" class="mev-stats-grid"></div>
+            </div>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <h3>Zama fhEVM Coprocessor Opcode Trace</h3>
-              <span class="micro-tag">Branchless Execution</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>fhEVM Coprocessor Execution Trace</h3>
+              <span class="panel-meta">Branchless Oblivious Opcodes</span>
             </div>
             <ol id="opcodeTraceList" class="trace-list"></ol>
           </div>
@@ -225,118 +199,124 @@
     </section>
 
     <!-- =====================================================================
-         TAB 2: CONFIDENTIAL CREDIT & LIQUIDATION SHIELD
+         TAB 2: CONFIDENTIAL CREDIT VAULT
          ===================================================================== -->
-    <section id="tabPanel-credit" class="tab-panel" role="tabpanel">
-      <div class="panel-banner">
-        <div>
-          <h2>Confidential Collateral &amp; Liquidation Shield</h2>
+    <section id="tabPanel-credit" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-credit">
+      <div class="desk-subheader">
+        <div class="desk-title-block">
+          <h2>Confidential Collateral &amp; Credit Risk Vault</h2>
           <p>
-            Evaluates borrower solvency homomorphically via <code>collateral × LTV ≥ debt × 10,000</code> using genuine Paillier scalar exponentiation and <code>FHE.ge</code>.
-            MEV liquidation hunters cannot inspect collateral size, debt balance, or exact liquidation price.
+            Evaluates borrower solvency homomorphically via <code>collateral * LTV &gt;= debt * 10,000</code> using Paillier scalar exponentiation and <code>FHE.ge</code>.
+            Collateral notional, debt balances, and liquidation thresholds remain invisible to MEV searchers.
           </p>
         </div>
-        <span class="inline-badge badge-sim">IN-BROWSER HOMOMORPHIC SIMULATION · NOT BROADCAST ON-CHAIN</span>
+        <div class="provenance-note">IN-BROWSER HOMOMORPHIC SIMULATION · NOT BROADCAST ON-CHAIN</div>
       </div>
 
-      <div class="preset-bar">
-        <span class="preset-label">VAULT PRESETS:</span>
-        <button id="creditPresetHealthyBtn" class="btn btn-preset active">Institutional Healthy Vault (58% LTV)</button>
-        <button id="creditPresetTightBtn" class="btn btn-preset">Near-Threshold Shield (74% LTV)</button>
-        <button id="creditPresetBreachBtn" class="btn btn-preset">Liquidation Breach Alert (85% LTV)</button>
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <span class="toolbar-label">POSITION PROFILE</span>
+          <div class="segmented-bar" role="group" aria-label="Credit Vault Position Presets">
+            <button id="creditPresetHealthyBtn" class="btn btn-preset active">Healthy Institutional (58% LTV)</button>
+            <button id="creditPresetTightBtn" class="btn btn-preset">Near-Threshold (74% LTV)</button>
+            <button id="creditPresetBreachBtn" class="btn btn-preset">Liquidation Breach (85% LTV)</button>
+          </div>
+        </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card kpi-green">
-          <div class="kpi-label">1-BIT ENCRYPTED HEALTH (FHE.ge)</div>
+      <div class="kpi-rail">
+        <div class="kpi-cell">
+          <div class="kpi-label">1-BIT SOLVENCY PREDICATE (FHE.ge)</div>
           <div id="creditHealthBadge" class="kpi-value">—</div>
-          <div class="kpi-sub">Only boolean bit exposed upon audit</div>
+          <div class="kpi-sub">Single boolean bit exposed on audit</div>
         </div>
-        <div class="kpi-card kpi-gold">
+        <div class="kpi-cell">
           <div class="kpi-label">EFFECTIVE LTV (BORROWER ACL)</div>
-          <div id="creditLtvValue" class="kpi-value">—</div>
-          <div class="kpi-sub">Hidden from public mempool &amp; bots</div>
+          <div id="creditLtvValue" class="kpi-value kpi-gold-text">—</div>
+          <div class="kpi-sub">Concealed from mempool &amp; liquidators</div>
         </div>
-        <div class="kpi-card kpi-violet">
+        <div class="kpi-cell">
           <div class="kpi-label">HEALTH FACTOR (PRIVATE)</div>
           <div id="creditHealthFactor" class="kpi-value">—</div>
-          <div class="kpi-sub">Solvent when HF ≥ 1.000</div>
+          <div class="kpi-sub">Solvent threshold HF &gt;= 1.000</div>
         </div>
-        <div class="kpi-card kpi-cyan">
-          <div class="kpi-label">REMAINING BORROW HEADROOM</div>
+        <div class="kpi-cell">
+          <div class="kpi-label">BORROW HEADROOM (cUSDCMock)</div>
           <div id="creditHeadroom" class="kpi-value">—</div>
-          <div class="kpi-sub">Oblivious FHE.select draw protection</div>
+          <div class="kpi-sub">Oblivious FHE.select draw cap</div>
         </div>
       </div>
 
       <div class="grid-two-equal">
-        <!-- Left: Interactive Controls + Homomorphic Proof + Disclosure Matrix -->
+        <!-- Left: Vault Parameters, Ciphertext Proof, ACL Matrix -->
         <div class="col-stack">
-          <div class="card">
-            <div class="card-header">
-              <h3>Encrypted Vault Parameters (cUSDCMock)</h3>
-              <span class="micro-tag">ConfidentialCreditVault.sol</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Encrypted Position Parameters (cUSDCMock)</h3>
+              <span class="panel-meta">ConfidentialCreditVault.sol</span>
             </div>
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="collateralInput">Encrypted Collateral Deposit (cUSDCMock)</label>
-                <input id="collateralInput" type="number" class="inline-num" min="10000" max="2000000" step="5000" value="500000" />
-              </div>
-              <input id="collateralRange" type="range" min="50000" max="1500000" step="5000" value="500000" />
-            </div>
-
-            <div class="slider-group">
-              <div class="slider-head">
-                <label for="debtInput">Encrypted Borrowed Debt (cUSDCMock)</label>
-                <input id="debtInput" type="number" class="inline-num" min="0" max="1500000" step="5000" value="290000" />
-              </div>
-              <input id="debtRange" type="range" min="0" max="1200000" step="5000" value="290000" />
-            </div>
-
-            <div class="form-row-2">
+            <div class="panel-body">
               <div class="slider-group">
                 <div class="slider-head">
-                  <span>Max Borrow LTV</span>
-                  <strong id="maxLtvLabel" class="accent-yellow">75.0%</strong>
+                  <label for="collateralInput">Encrypted Collateral Deposit (cUSDCMock)</label>
+                  <input id="collateralInput" type="number" class="inline-num num-input" min="10000" max="2000000" step="5000" value="500000" />
                 </div>
-                <input id="maxLtvRange" type="range" min="50" max="80" step="1" value="75" />
+                <input id="collateralRange" type="range" min="50000" max="1500000" step="5000" value="500000" />
               </div>
+
               <div class="slider-group">
                 <div class="slider-head">
-                  <span>Liquidation Threshold</span>
-                  <strong id="liqLtvLabel" class="accent-violet">82.0%</strong>
+                  <label for="debtInput">Encrypted Borrowed Debt (cUSDCMock)</label>
+                  <input id="debtInput" type="number" class="inline-num num-input" min="0" max="1500000" step="5000" value="290000" />
                 </div>
-                <input id="liqLtvRange" type="range" min="65" max="92" step="1" value="82" />
+                <input id="debtRange" type="range" min="0" max="1200000" step="5000" value="290000" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="slider-group compact">
+                  <div class="slider-head">
+                    <span>Max Borrow LTV</span>
+                    <strong id="maxLtvLabel" class="mono-val text-gold">75.0%</strong>
+                  </div>
+                  <input id="maxLtvRange" type="range" min="50" max="80" step="1" value="75" />
+                </div>
+                <div class="slider-group compact">
+                  <div class="slider-head">
+                    <span>Liquidation Threshold</span>
+                    <strong id="liqLtvLabel" class="mono-val">82.0%</strong>
+                  </div>
+                  <input id="liqLtvRange" type="range" min="65" max="92" step="1" value="82" />
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-header">
+          <div class="panel">
+            <div class="panel-header">
               <h3>Homomorphic Linear Scaling Verification</h3>
-              <span id="creditProofStatus" class="status-chip chip-pass">VERIFIED</span>
+              <span id="creditProofStatus" class="tag tag-pass">VERIFIED</span>
             </div>
-            <div class="cipher-kv-list">
-              <div class="cipher-kv"><span>E(Collateral)</span><code id="creditCtCollateral">—</code></div>
-              <div class="cipher-kv"><span>E(Debt)</span><code id="creditCtDebt">—</code></div>
-              <div class="cipher-kv"><span>E(Collateral)^MaxLTV = E(C·LTV)</span><code id="creditCtScaled">—</code></div>
-              <div class="cipher-kv"><span>E(Debt)^10000 = E(D·10000)</span><code id="creditCtDebtScaled">—</code></div>
-              <div class="cipher-kv"><span>1-Bit Health Handle (FHE.ge)</span><code id="creditHandleHealth">—</code></div>
+            <div class="kv-list">
+              <div class="kv-row"><span>E(Collateral)</span><code id="creditCtCollateral">—</code></div>
+              <div class="kv-row"><span>E(Debt)</span><code id="creditCtDebt">—</code></div>
+              <div class="kv-row"><span>E(Collateral)^MaxLTV = E(C·LTV)</span><code id="creditCtScaled">—</code></div>
+              <div class="kv-row"><span>E(Debt)^10000 = E(D·10000)</span><code id="creditCtDebtScaled">—</code></div>
+              <div class="kv-row"><span>1-Bit Health Handle (FHE.ge)</span><code id="creditHandleHealth">—</code></div>
             </div>
           </div>
 
-          <div class="card">
-            <div class="card-header">
+          <div class="panel">
+            <div class="panel-header">
               <h3>On-Chain ACL Visibility Matrix</h3>
-              <span class="micro-tag">Public Observer vs Borrower Key</span>
+              <span class="panel-meta">Public Observer vs Borrower Key</span>
             </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
                   <tr>
                     <th>Vault Field</th>
-                    <th>Public BSC Observer / MEV Bot</th>
-                    <th>Borrower (ACL Granted)</th>
+                    <th>Public BSC Observer / Bot</th>
+                    <th class="col-right">Borrower (ACL Granted)</th>
                   </tr>
                 </thead>
                 <tbody id="creditDisclosureBody"></tbody>
@@ -345,103 +325,109 @@
           </div>
         </div>
 
-        <!-- Right: Custom Inline SVG Risk Gauge & Liquidation Hunting Bar Chart -->
+        <!-- Right: Risk Exposure Telemetry -->
         <div class="col-stack">
-          <div class="card">
-            <div class="card-header">
-              <h3>MEV Liquidation Exposure Gauge</h3>
-              <span class="micro-tag">Custom Inline SVG Analytics</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>MEV Liquidation Exposure Index</h3>
+              <span class="panel-meta">Plaintext DeFi vs fhEVM Shield</span>
             </div>
-            <div id="creditMevHeadline" class="mev-headline"></div>
-            <div id="creditGaugeSvg" class="svg-container svg-center"></div>
+            <div class="panel-body">
+              <div id="creditMevHeadline" class="mev-headline"></div>
+              <div id="creditGaugeSvg" class="svg-container"></div>
+            </div>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <h3>Public Transparent DeFi vs CipherBid FHE Shield</h3>
-              <span class="micro-tag">Attack Surface Comparison</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Attack Surface Reduction Matrix</h3>
+              <span class="panel-meta">Exposure Percentage by Vector</span>
             </div>
-            <div id="creditMevBarsSvg" class="svg-container"></div>
+            <div class="panel-body">
+              <div id="creditMevBarsSvg" class="svg-container"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         TAB 3: HOMOMORPHIC MATH LAB (FHE.sol OPCODE EXPLORER)
+         TAB 3: FHE AUDIT & HOMOMORPHIC MATH LAB
          ===================================================================== -->
-    <section id="tabPanel-math" class="tab-panel" role="tabpanel">
-      <div class="panel-banner">
-        <div>
-          <h2>Homomorphic Math Lab &amp; Zama <code>FHE.sol</code> Opcode Explorer</h2>
+    <section id="tabPanel-math" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-math">
+      <div class="desk-subheader">
+        <div class="desk-title-block">
+          <h2>FHE Cryptographic Audit &amp; Solidity Inspector</h2>
           <p>
-            Test real browser-native Paillier additively homomorphic algebra (<code>E(a)·E(b) mod n² = E(a+b)</code>,
-            <code>E(a)^k mod n² = E(k·a)</code>, IND-CPA rerandomization) alongside CipherBid's production Zama fhEVM Solidity contracts.
+            Verify browser-native Paillier additively homomorphic identities (<code>E(a)·E(b) mod n² = E(a+b)</code>,
+            <code>E(a)^k mod n² = E(k·a)</code>, IND-CPA rerandomization) alongside CipherBid's Zama fhEVM contracts.
           </p>
         </div>
-        <span class="inline-badge badge-sim">LIVE WEB CRYPTO + BIGINT PAILLIER ENGINE</span>
+        <div class="provenance-note">IN-BROWSER HOMOMORPHIC SIMULATION · WEB CRYPTO BIGINT ENGINE</div>
       </div>
 
       <div class="grid-two-equal">
-        <!-- Left: Interactive Paillier Sandbox -->
+        <!-- Left: Interactive Paillier Audit Sandbox -->
         <div class="col-stack">
-          <div class="card">
-            <div class="card-header">
-              <h3>Interactive Paillier Cryptosystem Sandbox</h3>
-              <span id="mathKeySummary" class="micro-tag">256-bit Key</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Paillier Cryptosystem Verification Workbench</h3>
+              <span id="mathKeySummary" class="panel-meta">256-bit Key</span>
             </div>
-            <div class="form-row-4">
-              <label class="field">
-                <span>Plaintext a</span>
-                <input id="mathInputA" type="number" min="0" value="145000" />
-              </label>
-              <label class="field">
-                <span>Plaintext b</span>
-                <input id="mathInputB" type="number" min="0" value="82500" />
-              </label>
-              <label class="field">
-                <span>Scalar k</span>
-                <input id="mathInputK" type="number" min="1" value="7500" />
-              </label>
-              <label class="field">
-                <span>Modulus Size</span>
-                <select id="mathBitSelect">
-                  <option value="256" selected>256-bit (Instant)</option>
-                  <option value="384">384-bit (Balanced)</option>
-                  <option value="512">512-bit (High Security)</option>
-                </select>
-              </label>
-            </div>
-            <div class="action-row">
-              <button id="mathKeygenBtn" class="btn btn-secondary">Generate Fresh Keypair</button>
-              <button id="mathVerifyBtn" class="btn btn-primary">Encrypt &amp; Verify All Laws</button>
-              <button id="mathRerandBtn" class="btn btn-violet">Rerandomize E(a) (IND-CPA)</button>
-            </div>
-            <div class="modulus-bar">
-              <span>Public Modulus <code>n</code>:</span>
-              <code id="mathModulusPreview">—</code>
+            <div class="panel-body">
+              <div class="form-row-4">
+                <label class="field">
+                  <span>Plaintext a</span>
+                  <input id="mathInputA" class="num-input" type="number" min="0" value="145000" />
+                </label>
+                <label class="field">
+                  <span>Plaintext b</span>
+                  <input id="mathInputB" class="num-input" type="number" min="0" value="82500" />
+                </label>
+                <label class="field">
+                  <span>Scalar k</span>
+                  <input id="mathInputK" class="num-input" type="number" min="1" value="7500" />
+                </label>
+                <label class="field">
+                  <span>Modulus Bits</span>
+                  <select id="mathBitSelect">
+                    <option value="256" selected>256-bit (Instant)</option>
+                    <option value="384">384-bit (Balanced)</option>
+                    <option value="512">512-bit (High)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="action-row">
+                <button id="mathVerifyBtn" class="btn btn-primary">Encrypt &amp; Verify Laws</button>
+                <button id="mathKeygenBtn" class="btn btn-secondary">Generate Keypair</button>
+                <button id="mathRerandBtn" class="btn btn-ghost">Rerandomize E(a)</button>
+              </div>
+              <div class="modulus-bar">
+                <span>Public Modulus <code>n</code></span>
+                <code id="mathModulusPreview">—</code>
+              </div>
             </div>
           </div>
 
           <div class="laws-grid">
-            <div id="mathLawAdd" class="law-card"></div>
-            <div id="mathLawMul" class="law-card"></div>
-            <div id="mathLawSub" class="law-card"></div>
-            <div id="mathLawRerand" class="law-card"></div>
+            <div id="mathLawAdd" class="law-cell"></div>
+            <div id="mathLawMul" class="law-cell"></div>
+            <div id="mathLawSub" class="law-cell"></div>
+            <div id="mathLawRerand" class="law-cell"></div>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <h3>Live Ciphertext Inspection Table</h3>
-              <span class="micro-tag">100% Real Browser BigInt Output</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Live Ciphertext Audit Register</h3>
+              <span class="panel-meta">Browser BigInt Output</span>
             </div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Expression</th>
+                    <th>Algebraic Expression</th>
                     <th>Ciphertext (mod n²)</th>
-                    <th>Decrypted Result</th>
+                    <th class="col-right">Decrypted Value</th>
                   </tr>
                 </thead>
                 <tbody id="mathCtTableBody"></tbody>
@@ -450,11 +436,11 @@
           </div>
         </div>
 
-        <!-- Right: Zama Solidity Contract Explorer -->
+        <!-- Right: Zama fhEVM Solidity Contract Inspector -->
         <div class="col-stack">
-          <div class="card card-tall">
-            <div class="card-header">
-              <h3>Zama fhEVM Solidity Contract Inspector</h3>
+          <div class="panel panel-tall">
+            <div class="panel-header">
+              <h3>Zama fhEVM Solidity Source</h3>
               <div class="sol-tabs">
                 <button id="solTabAuction" class="btn btn-chip active">CipherBidAuction.sol</button>
                 <button id="solTabCredit" class="btn btn-chip">ConfidentialCreditVault.sol</button>
@@ -465,111 +451,119 @@
             <pre class="code-viewer"><code id="solCodeViewer"></code></pre>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <h3>Cryptography Architecture Boundary (Honest Provenance)</h3>
-              <span class="micro-tag">Paillier vs Zama TFHE</span>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Cryptographic Architecture Boundary</h3>
+              <span class="panel-meta">Paillier Simulation vs Zama TFHE</span>
             </div>
-            <ul class="bullet-notes">
-              <li>
-                <strong>In-Browser Paillier Engine:</strong> Executes real asymmetric encryption, homomorphic addition
-                (<code>E(a)·E(b) mod n²</code>), homomorphic scalar multiplication (<code>E(a)^k mod n²</code>), and
-                IND-CPA rerandomization directly inside your browser.
-              </li>
-              <li>
-                <strong>Zama fhEVM Solidity Layer:</strong> Uses Zama TFHE programmable bootstrapping on-chain to add
-                non-linear oblivious gates (<code>FHE.gt</code>, <code>FHE.ge</code>, <code>FHE.select</code>) with
-                KMS threshold signatures and ERC-7984 settlement on BSC Testnet.
-              </li>
-            </ul>
+            <div class="panel-body">
+              <ul class="audit-notes">
+                <li>
+                  <strong>In-Browser Paillier Engine:</strong> Executes real asymmetric key generation, homomorphic addition
+                  (<code>E(a)·E(b) mod n²</code>), scalar multiplication (<code>E(a)^k mod n²</code>), modular subtraction, and
+                  IND-CPA rerandomization locally via Web Crypto and BigInt.
+                </li>
+                <li>
+                  <strong>Zama fhEVM Solidity Layer:</strong> Applies on-chain TFHE programmable bootstrapping for non-linear
+                  oblivious comparators (<code>FHE.gt</code>, <code>FHE.ge</code>, <code>FHE.select</code>) with KMS threshold
+                  decryption and ERC-7984 confidential token settlement on BSC Testnet.
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         TAB 4: LIVE BSC TESTNET ZAMA PROTOCOL INSPECTOR
+         TAB 4: ON-CHAIN CONTRACTS (LIVE BSC TESTNET INSPECTOR)
          ===================================================================== -->
-    <section id="tabPanel-rpc" class="tab-panel" role="tabpanel">
-      <div class="panel-banner">
-        <div>
-          <h2>Live BSC Testnet Zama Protocol Inspector (Chain 97)</h2>
+    <section id="tabPanel-rpc" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-rpc">
+      <div class="desk-subheader">
+        <div class="desk-title-block">
+          <h2>On-Chain Contracts · BSC Testnet Zama Inspector</h2>
           <p>
-            Directly queries BNB Smart Chain Testnet JSON-RPC for live block finality, bytecode length, EIP-1967 proxy
-            implementation slots, ERC-7984 interface support (<code>0x4958f2a4</code>), and token metadata on Zama's deployed contracts.
+            Direct JSON-RPC verification of live block finality, deployed bytecode size, EIP-1967 proxy implementation slots,
+            ERC-7984 interface compliance (<code>0x4958f2a4</code>), and token supply on Chain 97.
           </p>
         </div>
-        <span class="inline-badge badge-onchain">DIRECT LIVE JSON-RPC VERIFICATION</span>
+        <div class="provenance-note provenance-live">ON-CHAIN VERIFIED RPC · DIRECT JSON-RPC</div>
       </div>
 
-      <div class="preset-bar">
-        <span class="preset-label">BSC TESTNET RPC:</span>
-        <select id="rpcEndpointSelect" class="rpc-select">
-          <option value="https://data-seed-prebsc-1-s1.bnbchain.org:8545">https://data-seed-prebsc-1-s1.bnbchain.org:8545 (Official BNB Seed)</option>
-          <option value="https://bsc-testnet-rpc.publicnode.com">https://bsc-testnet-rpc.publicnode.com (PublicNode Mirror)</option>
-        </select>
-        <button id="probeRpcBtn" class="btn btn-primary">Query Live BSC Testnet RPC</button>
-        <button id="exportRpcJsonBtn" class="btn btn-secondary">Export Verified JSON Report</button>
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <span class="toolbar-label">RPC ENDPOINT</span>
+          <select id="rpcEndpointSelect" class="rpc-select">
+            <option value="https://data-seed-prebsc-1-s1.bnbchain.org:8545">https://data-seed-prebsc-1-s1.bnbchain.org:8545 (BNB Seed)</option>
+            <option value="https://bsc-testnet-rpc.publicnode.com">https://bsc-testnet-rpc.publicnode.com (PublicNode)</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button id="exportRpcJsonBtn" class="btn btn-secondary">Export JSON Report</button>
+          <button id="probeRpcBtn" class="btn btn-primary">Query Live BSC RPC</button>
+        </div>
       </div>
 
-      <!-- Provenance Status Banner -->
+      <!-- Provenance Bar -->
       <div id="rpcProvenanceBanner" class="rpc-provenance-banner live">
         <strong id="rpcProvenanceDetail">Connecting to BNB Smart Chain Testnet (Chain 97)...</strong>
       </div>
 
-      <!-- Chain Telemetry Strip -->
-      <div class="kpi-grid kpi-grid-6">
-        <div class="kpi-card">
+      <!-- 6-Column Chain Telemetry Rail -->
+      <div class="kpi-rail kpi-rail-6">
+        <div class="kpi-cell">
           <div class="kpi-label">CHAIN ID</div>
           <div id="rpcChainId" class="kpi-value-sm">—</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">LIVE BLOCK HEIGHT</div>
-          <div id="rpcBlockNumber" class="kpi-value-sm accent-yellow">—</div>
+        <div class="kpi-cell">
+          <div class="kpi-label">BLOCK HEIGHT</div>
+          <div id="rpcBlockNumber" class="kpi-value-sm kpi-gold-text">—</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-cell">
           <div class="kpi-label">GAS PRICE</div>
           <div id="rpcGasPrice" class="kpi-value-sm">—</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-cell">
           <div class="kpi-label">RPC LATENCY</div>
-          <div id="rpcLatency" class="kpi-value-sm accent-green">—</div>
+          <div id="rpcLatency" class="kpi-value-sm kpi-emerald-text">—</div>
         </div>
-        <div class="kpi-card">
+        <div class="kpi-cell">
           <div class="kpi-label">BLOCK HASH</div>
           <div id="rpcBlockHash" class="kpi-value-mono">—</div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">BLOCK TIMESTAMP (UTC)</div>
+        <div class="kpi-cell">
+          <div class="kpi-label">TIMESTAMP (UTC)</div>
           <div id="rpcTimestamp" class="kpi-value-mono">—</div>
         </div>
       </div>
 
-      <!-- Cross-Contract Integrity Badges -->
-      <div id="rpcCrossChecks" class="checks-strip"></div>
+      <!-- Cross-Contract Integrity Strip -->
+      <div id="rpcCrossChecks" class="checks-rail"></div>
 
-      <!-- 3 Live Contract Verification Cards -->
+      <!-- 3 Live Contract Verification Panels -->
       <div id="rpcContractsGrid" class="contracts-grid"></div>
 
-      <!-- Raw JSON Output -->
-      <div class="card">
-        <div class="card-header">
-          <h3>Verified JSON-RPC Inspection Payload</h3>
-          <span class="micro-tag">Audit-Ready Evidence</span>
+      <!-- Verified JSON Evidence -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Verified JSON-RPC Audit Payload</h3>
+          <span class="panel-meta">Raw Chain 97 Response</span>
         </div>
         <pre class="code-viewer code-viewer-sm"><code id="rpcRawJson">Loading...</code></pre>
       </div>
     </section>
 
-    <footer class="app-footer">
-      <div>
-        <strong>CipherBid BSC</strong> · Built for the <strong>BNB Chain Privacy Hackathon — Zama Track</strong> · Zero External CDNs · MIT License (2026 junkai liao)
+    <footer class="desk-footer">
+      <div class="footer-left">
+        <span><strong>CipherBid BSC</strong> · BNB Chain Privacy Hackathon (Zama Track) · MIT License</span>
+        <span class="footer-sep">|</span>
+        <span id="headerKeyPill" class="footer-mono">KEY: 256-BIT PAILLIER</span>
       </div>
-      <div class="footer-links">
-        <span>Settlement Target: <code>cUSDCMock 0xbD875FBC6048461f703691793049Da082CeF9e78</code> (Chain 97)</span>
+      <div class="footer-right">
+        <span>Settlement Target: <code>cUSDCMock 0xbD875FBC6048461f703691793049Da082CeF9e78</code></span>
       </div>
     </footer>
-  </div>
+  </main>
 
   <script src="js/fhe-browser.js"></script>
   <script src="js/zama-live.js"></script>
